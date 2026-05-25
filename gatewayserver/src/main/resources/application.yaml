@@ -1,0 +1,82 @@
+spring:
+  application:
+    name: gatewayserver
+  security:
+    oauth2:
+      resourceserver:
+        jwt: 
+          jwt-set-uri: "http://localhost:7080/realms/master/protocol/openid-connect/certs"
+  profiles:
+    active: default
+  config:
+    import: "optional:configserver:http://localhost:8071/"
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+  cloud:
+    gateway:  
+      server: 
+        webflux:
+          discovery: 
+            locator: 
+              enabled: false
+              lowerCaseServiceId: true
+          httpclient:
+            connect-timeout: 1000
+            response-timeout: 2s
+  data:
+    redis:
+      connect-timeout: 2s
+      host: "localhost"
+      port: 6379
+      timeout: 1s
+
+server:
+  port: 8072
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enabled: true
+  info:
+    env:
+      enabled: true
+  endpoint:
+    gateway:
+      access: unrestricted
+    health: 
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+info: 
+  app:
+    name: "gatewayserver"
+    description: "krishna9787 banking application"
+    version: "1.0.0"
+
+logging:
+  level:
+    org:
+      springframework: debug
+    com:
+      krishna9787:
+        gatewayserver: DEBUG
+
+resilience4j.circuitBreaker:
+  configs:
+    default:
+      slidingWindowSize: 10
+      permittedNumberOfCallsInHalfOpenState: 2
+      failureRateThreshold: 50
+      waitDurationInOpenState: 10000

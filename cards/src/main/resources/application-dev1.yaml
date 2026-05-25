@@ -1,0 +1,10 @@
+build:
+  version: 2.3
+cards:
+  message: ""
+  contactDetails:
+    name: "test"
+    email: "abc@xyz.com"
+  onCallSupport:
+    - (555) 532-1245
+    - (555) 533-1456

@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: configserver
+  profiles:
+    # active: native
+    active: git
+  cloud: 
+    bus: 
+      enabled: true
+    config:
+      server: 
+        # native:
+          # search-locations: "classpath:/config"
+          # search-locations: "file:///Users//kathakadam//Documents//Krishna//Java//Microservices//banking//documents//config"
+        git:
+          uri: "https://github.com/krishna9787/demoRepo.git"
+          default-label: dev
+          timeout: 5
+          clone-on-start: true
+          force-pull: true
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
+management:
+  endpoints: 
+    web:
+      exposure:
+        include: "*"
+  health:
+    readiness-state:
+      enabled: true
+    liveness-state:
+      enables: true
+  endpoint:  
+    health: 
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+encrypt:
+  key: "98ad6383b18a803685e09847eb5a8fad3ebb314bda70e8b4da18f900701eedd7"
+server:
+  port: 8071
+
+logging:
+  pattern:
+    level: "%5p[${spring.application.name},%X{trace_id},%X{span_id}]"
